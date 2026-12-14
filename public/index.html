@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ============ LOGIN ============ -->
+  <main id="login-screen" class="login-screen">
+    <section class="login-visual">
+      <div class="brand brand-light"><span class="brand-mark">A</span><span>Admin Dashboard</span></div>
+      <div class="visual-copy">
+        <h1>Control everything<br />from one secure place.</h1>
+        <p>Manage users, monitor analytics and keep your application data in check.</p>
+      </div>
+      <div class="visual-stats">
+        <div><strong>99.9%</strong><span>Uptime</span></div>
+        <div><strong>24/7</strong><span>Monitoring</span></div>
+        <div><strong>5-layer</strong><span>Security</span></div>
+      </div>
+      <div class="visual-glow"></div>
+    </section>
+    <section class="login-panel">
+      <form id="login-form" class="login-form" novalidate>
+        <div class="mobile-brand brand"><span class="brand-mark">A</span><span>Admin Dashboard</span></div>
+        <div class="login-heading">
+          <h2>Welcome back</h2>
+          <p>Sign in to continue to your dashboard</p>
+        </div>
+
+        <div id="login-alert" class="alert" hidden></div>
+
+        <label class="field">
+          <span>Email address</span>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 6 9-6" /></svg>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@company.com" />
+          </div>
+          <small class="field-error" data-error-for="email"></small>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+            <button type="button" class="toggle-password" aria-label="Show password">Show</button>
+          </div>
+          <small class="field-error" data-error-for="password"></small>
+        </label>
+
+        <div class="login-meta">
+          <label class="checkbox"><input id="remember" type="checkbox" /> <span>Remember me</span></label>
+          <button type="button" class="link-btn" id="forgot-btn">Forgot password?</button>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">Sign in securely</button>
+
+        <div class="demo-box">
+          <strong>Demo credentials</strong>
+          <code>admin@admindashboard.local</code>
+          <code>Admin@123</code>
+          <button type="button" id="fill-demo" class="link-btn">Use demo account</button>
+        </div>
+
+        <p class="secure-note"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Protected by encrypted sessions, password hashing and login monitoring.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand"><span class="brand-mark">A</span><span>Admin Dashboard</span></div>
+        <button class="icon-btn close-sidebar" id="close-sidebar" aria-label="Close menu">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="nav">
+        <span class="nav-label">Overview</span>
+        <a href="#overview" class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard
+        </a>
+        <a href="#analytics" class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Analytics
+        </a>
+        <span class="nav-label">Management</span>
+        <a href="#users" class="nav-item" data-view="users">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 7M17 14a5 5 0 0 1 4 5"/></svg> Users
+        </a>
+        <a href="#data" class="nav-item" data-view="data">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg> Application Data
+        </a>
+        <a href="#security" class="nav-item" data-view="security">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg> Security
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-3v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3v-3h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V3h3v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1H21v3h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Settings
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sidebar-card">
+          <strong>Need help?</strong><span>Read our security guide and best practices.</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="help-btn">View guide</button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title"><span id="page-kicker">Overview</span><h1 id="page-title">Dashboard</h1></div>
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="global-search" type="search" placeholder="Search users..." />
+          </div>
+          <button class="icon-btn" id="refresh-btn" title="Refresh data" aria-label="Refresh data">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+          </button>
+          <div class="user-menu-wrap">
+            <button class="user-chip" id="user-chip">
+              <span class="avatar" id="header-avatar">AD</span>
+              <span class="user-chip-text"><strong id="header-name">Administrator</strong><small id="header-role">Admin</small></span>
+              <svg viewBox="0 0 24 24" class="chevron"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown" id="user-dropdown" hidden>
+              <button type="button" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> Account settings</button>
+              <button type="button" data-view="security"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/></svg> Security center</button>
+              <hr />
+              <button type="button" id="logout-btn" class="danger-text"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="toast-area" class="toast-area"></div>
+
+        <!-- OVERVIEW -->
+        <section class="view" id="view-overview">
+          <div class="welcome-banner">
+            <div><span class="eyebrow">SECURE WORKSPACE</span><h2 id="welcome-title">Good to see you, Admin</h2><p>Here's what's happening across your application today.</p></div>
+            <div class="banner-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 7M17 14a5 5 0 0 1 4 5"/></svg></div><div><span>Total users</span><strong id="stat-users">—</strong><small id="stat-users-sub">—</small></div></article>
+            <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><span>Visitors (7d)</span><strong id="stat-visitors">—</strong><small id="stat-visitors-sub">—</small></div></article>
+            <article class="stat-card"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 8a4 4 0 0 0-4-3h-2a3.5 3.5 0 0 0 0 7h2a3.5 3.5 0 0 1 0 7h-2a4 4 0 0 1-4-3"/></svg></div><div><span>Revenue (7d)</span><strong id="stat-revenue">—</strong><small id="stat-revenue-sub">—</small></div></article>
+            <article class="stat-card"><div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg></div><div><span>Failed logins</span><strong id="stat-failed">—</strong><small id="stat-failed-sub">Monitored in real time</small></div></article>
+          </div>
+
+          <div class="panel-grid">
+            <section class="panel chart-panel">
+              <div class="panel-head"><div><h3>Visitor activity</h3><p>Last 30 days</p></div><div class="chart-legend"><span class="dot blue-dot"></span> Visitors</div></div>
+              <div class="chart" id="visitor-chart"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h3>Recent activity</h3><p>Latest security events</p></div><a href="#security" class="link-btn" data-view="security">View all</a></div>
+              <div id="overview-events" class="event-list"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head"><div><h3>Quick user overview</h3><p>Most recently added accounts</p></div><a href="#users" class="link-btn" data-view="users">Manage users →</a></div>
+            <div class="table-wrap"><table class="table" id="overview-users-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="view" id="view-analytics" hidden>
+          <div class="section-heading"><div><h2>Analytics</h2><p>Traffic, signups and revenue at a glance.</p></div><span class="range-pill">Last 30 days</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><span>Visitors</span><strong id="a-visitors">—</strong><small id="a-visitors-sub">—</small></div></article>
+            <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg></div><div><span>Signups</span><strong id="a-signups">—</strong><small id="a-signups-sub">—</small></div></article>
+            <article class="stat-card"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><span>Revenue</span><strong id="a-revenue">—</strong><small id="a-revenue-sub">—</small></div></article>
+            <article class="stat-card"><div class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></div><div><span>Conversion rate</span><strong id="a-conversion">—</strong><small>Signups ÷ visitors</small></div></article>
+          </div>
+          <section class="panel"><div class="panel-head"><div><h3>Performance overview</h3><p>Daily visitors and signups</p></div><div class="chart-legend"><span class="dot blue-dot"></span> Visitors <span class="dot green-dot"></span> Signups</div></div><div class="chart chart-tall" id="main-chart"></div></section>
+          <section class="panel"><div class="panel-head"><div><h3>Daily breakdown</h3><p>Raw metrics per day</p></div></div><div class="table-wrap"><table class="table" id="analytics-table"><thead><tr><th>Date</th><th>Visitors</th><th>Signups</th><th>Revenue</th><th>Conversion</th></tr></thead><tbody></tbody></table></div></section>
+        </section>
+
+        <!-- USERS -->
+        <section class="view" id="view-users" hidden>
+          <div class="section-heading"><div><h2>Users</h2><p>Manage accounts, roles and access.</p></div><button class="btn btn-primary" id="add-user-btn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add user</button></div>
+          <section class="panel">
+            <div class="panel-head filters">
+              <div class="filter-group"><label>Search</label><div class="search-wrap compact"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="user-search" type="search" placeholder="Name or email..." /></div></div>
+              <div class="filter-group"><label>Role</label><select id="user-role-filter"><option value="">All roles</option><option value="admin">Admin</option><option value="manager">Manager</option><option value="user">User</option></select></div>
+              <div class="filter-group"><label>Status</label><select id="user-status-filter"><option value="">All statuses</option><option value="active">Active</option><option value="suspended">Suspended</option></select></div>
+              <button class="btn btn-ghost btn-sm" id="clear-filters">Clear</button>
+            </div>
+            <div class="table-wrap"><table class="table" id="users-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last login</th><th class="actions-col">Actions</th></tr></thead><tbody></tbody></table></div>
+            <div class="table-foot"><span id="users-count"></span></div>
+          </section>
+        </section>
+
+        <!-- DATA -->
+        <section class="view" id="view-data" hidden>
+          <div class="section-heading"><div><h2>Application Data</h2><p>Configure services and data sources.</p></div><button class="btn btn-primary" id="add-data-btn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add record</button></div>
+          <section class="panel"><div class="panel-head"><div><h3>Service registry</h3><p>Status and current values</p></div></div><div class="table-wrap"><table class="table" id="data-table"><thead><tr><th>Key</th><th>Label</th><th>Status</th><th>Value</th><th>Updated</th><th class="actions-col">Actions</th></tr></thead><tbody></tbody></table></div></section>
+        </section>
+
+        <!-- SECURITY -->
+        <section class="view" id="view-security" hidden>
+          <div class="section-heading"><div><h2>Security Center</h2><p>Monitor login attempts and protect your account.</p></div><span class="badge badge-green"><span class="pulse"></span> All systems monitored</span></div>
+          <div class="security-grid">
+            <section class="panel">
+              <div class="panel-head"><div><h3>Login protection</h3><p>Active defenses</p></div></div>
+              <div class="feature-list">
+                <div class="feature"><span class="feature-icon blue"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/></svg></span><div><strong>Brute-force lockout</strong><p>Accounts lock after repeated failed sign-in attempts.</p></div><span class="badge badge-green">Active</span></div>
+                <div class="feature"><span class="feature-icon purple"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><strong>Bcrypt password hashing</strong><p>Passwords are never stored in plain text.</p></div><span class="badge badge-green">Active</span></div>
+                <div class="feature"><span class="feature-icon orange"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><strong>CSRF-protected sessions</strong><p>State changes require a matching security token.</p></div><span class="badge badge-green">Active</span></div>
+                <div class="feature"><span class="feature-icon green"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><strong>Server-side validation</strong><p>All inputs are validated before touching stored data.</p></div><span class="badge badge-green">Active</span></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><div><h3>Sign-in activity</h3><p>Recent authentication events</p></div></div>
+              <div id="security-events" class="event-list"></div>
+              <div class="security-summary"><div><strong id="sec-failed">0</strong><span>Failed attempts</span></div><div><strong id="sec-locked">0</strong><span>Tracked sources</span></div></div>
+            </section>
+          </div>
+          <section class="panel"><div class="panel-head"><div><h3>Change your password</h3><p>Use a strong, unique password</p></div></div>
+            <form id="password-form" class="form-grid" novalidate>
+              <label class="field"><span>Current password</span><input type="password" name="currentPassword" autocomplete="current-password" /><small class="field-error" data-error-for="currentPassword"></small></label>
+              <label class="field"><span>New password</span><input type="password" name="newPassword" autocomplete="new-password" /><small class="field-error" data-error-for="newPassword"></small></label>
+              <label class="field"><span>Confirm new password</span><input type="password" name="confirmPassword" autocomplete="new-password" /><small class="field-error" data-error-for="confirmPassword"></small></label>
+              <div class="password-hints"><span>✓ 8+ characters</span><span>✓ Upper & lowercase</span><span>✓ Number</span><span>✓ Special character</span></div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Update password</button></div>
+            </form>
+          </section>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" id="view-settings" hidden>
+          <div class="section-heading"><div><h2>Account Settings</h2><p>Your profile and workspace information.</p></div></div>
+          <div class="settings-grid">
+            <section class="panel"><div class="panel-head"><div><h3>Profile</h3><p>Signed-in user details</p></div></div><div class="profile-card"><span class="avatar avatar-lg" id="settings-avatar">AD</span><div><strong id="settings-name">—</strong><span id="settings-email">—</span><span class="badge badge-blue" id="settings-role">—</span></div></div><div class="detail-list"><div><span>Account status</span><strong id="settings-status">—</strong></div><div><span>Last sign-in</span><strong id="settings-lastlogin">—</strong></div><div><span>Member since</span><strong id="settings-created">—</strong></div></div></section>
+            <section class="panel"><div class="panel-head"><div><h3>Workspace</h3><p>Dashboard configuration</p></div></div><div class="detail-list"><div><span>Application</span><strong>Admin Dashboard</strong></div><div><span>Session policy</span><strong>2 hours, HTTP-only cookie</strong></div><div><span>Password policy</span><strong>Strong (12 rounds bcrypt)</strong></div><div><span>Login lockout</span><strong>5 attempts / 15 minutes</strong></div></div></section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><h3 id="modal-title">Add user</h3><button class="icon-btn" id="modal-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <form id="modal-form" novalidate>
+        <div id="modal-alert" class="alert" hidden></div>
+        <div id="modal-fields"></div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button><button type="submit" class="btn btn-primary" id="modal-submit">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirm-backdrop" class="modal-backdrop" hidden>
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true">
+      <div class="modal-head"><h3 id="confirm-title">Are you sure?</h3></div>
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="modal-actions"><button class="btn btn-ghost" id="confirm-cancel">Cancel</button><button class="btn btn-danger" id="confirm-ok">Delete</button></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

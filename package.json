@@ -1,0 +1,27 @@
+{
+  "name": "admin-dashboard",
+  "version": "1.0.0",
+  "description": "Responsive Admin Dashboard for managing users, analytics and application data with built-in authentication and security controls.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "dashboard",
+    "admin",
+    "authentication",
+    "security",
+    "analytics"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0"
+  }
+}
